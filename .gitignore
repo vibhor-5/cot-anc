@@ -1,0 +1,11 @@
+/.venv
+/.pytest_cache
+/__pycache__
+/data/app.db
+.DS_Store
+*.pyc
+*.pyo
+*.pyd
+cot_anc.egg-info/
+outputs/
+uv.lock

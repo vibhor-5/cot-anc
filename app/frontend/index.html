@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thought Anchors</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Online Chain-of-Thought Analysis</p>
+        <h1>Reasoning traces with white-box sentence influence.</h1>
+        <p class="lede">
+          Submit a question, watch the answer appear first, then inspect the sentence-to-sentence
+          attribution matrix once analysis completes.
+        </p>
+      </section>
+
+      <section class="panel composer">
+        <form id="question-form">
+          <label class="label" for="question">Question</label>
+          <textarea id="question" name="question" rows="5" placeholder="Explain why the derivative of x^2 is 2x" required></textarea>
+          <div class="controls">
+            <label>
+              <span>Max new tokens</span>
+              <input id="max-new-tokens" type="number" min="16" max="512" value="256" />
+            </label>
+            <label>
+              <span>Max trace tokens</span>
+              <input id="max-trace-tokens" type="number" min="64" max="2048" value="512" />
+            </label>
+            <label>
+              <span>Max sentences</span>
+              <input id="max-sentences" type="number" min="4" max="60" value="24" />
+            </label>
+          </div>
+          <button id="submit-button" type="submit">Start analysis</button>
+        </form>
+      </section>
+
+      <section class="status-row">
+        <div class="status-chip" id="status-chip">Idle</div>
+        <div class="status-detail" id="status-detail">Submit a question to create a session.</div>
+      </section>
+
+      <section class="grid">
+        <article class="panel answer-panel">
+          <div class="panel-heading">
+            <h2>Answer</h2>
+            <span id="session-id" class="muted"></span>
+          </div>
+          <p id="answer-output" class="placeholder">No answer yet.</p>
+        </article>
+
+        <article class="panel trace-panel">
+          <div class="panel-heading">
+            <h2>Reasoning Trace</h2>
+            <span class="muted" id="trace-count"></span>
+          </div>
+          <ol id="sentence-list" class="sentence-list"></ol>
+        </article>
+
+        <article class="panel heatmap-panel">
+          <div class="panel-heading">
+            <h2>Sentence Influence Matrix</h2>
+            <span class="muted">Rows: targets, columns: sources</span>
+          </div>
+          <div id="heatmap" class="heatmap placeholder-box">Analysis pending.</div>
+        </article>
+
+        <article class="panel details-panel">
+          <div class="panel-heading">
+            <h2>Selection</h2>
+          </div>
+          <div id="selection-details" class="placeholder">Choose a sentence or heatmap cell.</div>
+          <div class="metrics" id="metrics"></div>
+          <div class="edges" id="top-edges"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+  </html>
